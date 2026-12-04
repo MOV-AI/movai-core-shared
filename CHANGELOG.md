@@ -1,5 +1,9 @@
 # Changelog
 
+## vTBD
+- [BP-1960](https://movai.atlassian.net/browse/BP-1960): Send alert activation and deactivation dates with a timezone offset
+  - Add helper functions to get time with a given timezone
+
 ## v3.12.8
 - [BP-1942](https://movai.atlassian.net/browse/BP-1942): Installing a new Slave updates manager Redis
   - `is_manager` uses `FLEET_ROLE`
