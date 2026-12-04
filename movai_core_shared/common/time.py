@@ -1,7 +1,33 @@
 from datetime import datetime, timedelta
+from datetime import timezone as dt_timezone
 from typing import Union
 
 from movai_core_shared.exceptions import TimeError
+
+
+def get_current_time_with_timezone(timezone: dt_timezone = dt_timezone.utc) -> datetime:
+    """Returns the current time with the specified timezone in ISO format.
+
+    Args:
+        timezone (timezone, optional): The timezone to use. Defaults to timezone.utc.
+
+    Returns:
+        str: The current time in ISO format with the specified timezone.
+    """
+    return datetime.now(timezone).isoformat()
+
+
+def get_current_time_string_with_timezone(timezone: dt_timezone = dt_timezone.utc) -> str:
+    """Returns the current time as a string in the format "dd/mm/YYYY at HH:MM:SS"
+    with the specified timezone.
+
+    Args:
+        timezone (timezone, optional): The timezone to use. Defaults to timezone.utc.
+
+    Returns:
+        str: The current time as a string with the specified timezone.
+    """
+    return datetime.now(timezone).strftime("%d/%m/%Y at %H:%M:%S")
 
 
 def current_time_string() -> str:
