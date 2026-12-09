@@ -11,6 +11,7 @@ from typing import Literal
 from typing import Optional
 
 from pydantic import BaseModel
+from pydantic import model_validator
 
 from movai_core_shared.consts import (
     LOGS_INFLUX_DB,
@@ -103,8 +104,17 @@ class LogQueryContent(LogFields, LogTags):
 class LogQueryData(BaseModel):
     limit: int
     offset: int
+    # the logs are queried without a count, then it is the number of logs returned
     count: int
     data: List[LogQueryContent]
+
+    @model_validator(mode="before")
+    @classmethod
+    def default_count(cls, values):
+        """Sets count to the number of logs returned when the server sent none."""
+        if isinstance(values, dict) and values.get("count") is None:
+            values = {**values, "count": len(values.get("data") or [])}
+        return values
 
 
 class MetricQueryResponse(GenericQueryResponse):

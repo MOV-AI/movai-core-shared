@@ -81,10 +81,11 @@ class LogsQuery(BaseQuery):
             else:
                 params["tag"] = kwrargs
 
+        # no count_field: counting the logs scans all of them, which takes longer than
+        # the request timeout on a few days of logs, and the page is all that is used
         query_data = {
             "measurement": LOGS_MEASUREMENT,
             "query_data": params,
-            "count_field": "message",
         }
 
         query_response = await message_client.send_request(
