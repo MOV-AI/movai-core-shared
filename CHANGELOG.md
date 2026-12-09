@@ -1,5 +1,10 @@
 # Changelog
 
+## vTBD
+- [BP-1955](https://movai.atlassian.net/browse/BP-1955): UI failing to fetch logs
+  - Add exception handling to log/alert query ZMQ timeout errors
+  - Logs query no longer counts all the logs, it timed out on a few days of logs
+
 ## v3.11.5
 - [BP-1942](https://movai.atlassian.net/browse/BP-1942): Installing a new Slave updates manager Redis
   - `is_manager` uses `FLEET_ROLE`

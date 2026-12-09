@@ -9,6 +9,7 @@ from movai_core_shared.envvars import (
     MASTER_MESSAGE_SERVER,
 )
 from movai_core_shared.messages.metric_data import LogQueryResponse
+from movai_core_shared.exceptions import MessageError, QueryError
 from movai_core_shared.core.message_client import AsyncMessageClient
 from movai_core_shared.common.utils import is_manager
 from movai_core_shared.common.time import validate_time
@@ -80,14 +81,24 @@ class LogsQuery(BaseQuery):
             else:
                 params["tag"] = kwrargs
 
+        # no count_field: counting the logs scans all of them, which takes longer than
+        # the request timeout on a few days of logs, and the page is all that is used
         query_data = {
             "measurement": LOGS_MEASUREMENT,
             "query_data": params,
-            "count_field": "message",
         }
 
         query_response = await message_client.send_request(
-            LOGS_QUERY_HANDLER_MSG_TYPE, query_data, None, True
+            LOGS_QUERY_HANDLER_MSG_TYPE, query_data, None, True, raise_on_timeout=True
         )
 
-        return LogQueryResponse(**(query_response["response"]))
+        response = query_response.get("response", {})
+        if not response:
+            raise MessageError(f"No response from message-server at {server_addr}")
+        if not response.get("success", False):
+            raise QueryError(
+                f"Logs query failed: {response.get('error', 'Unknown error')}: "
+                f"{response.get('reason', '')}"
+            )
+
+        return LogQueryResponse(**response)

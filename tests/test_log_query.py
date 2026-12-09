@@ -88,3 +88,41 @@ async def test_get_logs_default_params(mock_message_client_class, mock_is_manage
     assert result.results.count == 0
     assert len(result.results.data) == 0
     mock_client_instance.send_request.assert_called_once()
+
+
+@pytest.mark.asyncio
+@patch("movai_core_shared.log_query.is_manager")
+@patch("movai_core_shared.log_query.AsyncMessageClient")
+async def test_get_logs_does_not_count(mock_message_client_class, mock_is_manager):
+    """
+    The logs are queried without a count, counting them all is too slow,
+    so count is the number of logs returned.
+    """
+    mock_is_manager.return_value = True
+    mock_client_instance = MagicMock()
+    mock_message_client_class.return_value = mock_client_instance
+
+    log = {
+        "time": 1234567890,
+        "robot": "robot1",
+        "level": "INFO",
+        "service": "test_service",
+        "module": "test_module",
+        "funcName": "test_func",
+        "lineno": 42,
+        "message": "test log",
+    }
+    mock_response = {
+        "response": {
+            "success": True,
+            "results": {"limit": 20000, "offset": 0, "data": [log, log]},
+        }
+    }
+    mock_client_instance.send_request = AsyncMock(return_value=mock_response)
+
+    result = await LogsQuery.get_logs(limit=20000)
+
+    query_data = mock_client_instance.send_request.call_args.args[1]
+    assert "count_field" not in query_data
+    assert result.results.count == 2
+    assert len(result.results.data) == 2
