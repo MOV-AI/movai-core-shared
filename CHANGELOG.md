@@ -1,6 +1,6 @@
 # Changelog
 
-## vTBD
+## v3.11.6
 - [BP-1955](https://movai.atlassian.net/browse/BP-1955): UI failing to fetch logs
   - Add exception handling to log/alert query ZMQ timeout errors
   - Logs query no longer counts all the logs, it timed out on a few days of logs
