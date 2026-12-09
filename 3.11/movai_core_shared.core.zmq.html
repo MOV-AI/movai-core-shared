@@ -225,22 +225,32 @@ In case of an error, an empty dict is returned.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="movai_core_shared.core.zmq.zmq_client.AsyncZMQClient.request">
-<em class="property"><span class="pre">async</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#movai_core_shared.core.zmq.zmq_client.AsyncZMQClient.request" title="Permalink to this definition"></a></dt>
+<em class="property"><span class="pre">async</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raise_on_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#movai_core_shared.core.zmq.zmq_client.AsyncZMQClient.request" title="Permalink to this definition"></a></dt>
 <dd><p>Asynchronously sends a request and waits for its response.</p>
 <p>Several coroutines can have requests in flight on the socket at the
 same time, each one gets the response with its own request id frame.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>msg</strong> (<em>dict</em>) – The request to send.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>msg</strong> (<em>dict</em>) – The request to send.</p></li>
+<li><p><strong>raise_on_timeout</strong> (<em>bool</em>) – Whether to raise an exception if the request times out.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The response from the server, an empty dict on timeout.</p>
+<dd class="field-even"><p><dl class="simple">
+<dt>The response from the server, an empty dict on timeout</dt><dd><p>(unless raise_on_timeout is True).</p>
+</dd>
+</dl>
+</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>(dict)</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="movai_core_shared.html#movai_core_shared.exceptions.MessageError" title="movai_core_shared.exceptions.MessageError"><strong>MessageError</strong></a> – If sending the request fails.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="movai_core_shared.html#movai_core_shared.exceptions.MessageError" title="movai_core_shared.exceptions.MessageError"><strong>MessageError</strong></a> – If sending the request fails.</p></li>
+<li><p><a class="reference internal" href="movai_core_shared.html#movai_core_shared.exceptions.MessageTimeoutError" title="movai_core_shared.exceptions.MessageTimeoutError"><strong>MessageTimeoutError</strong></a> – If the request times out and raise_on_timeout is True.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>
@@ -317,7 +327,7 @@ same time, each one gets the response with its own request id frame.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="movai_core_shared.core.zmq.zmq_client.ZMQClient.request">
-<span class="sig-name descname"><span class="pre">request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#movai_core_shared.core.zmq.zmq_client.ZMQClient.request" title="Permalink to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raise_on_timeout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#movai_core_shared.core.zmq.zmq_client.ZMQClient.request" title="Permalink to this definition"></a></dt>
 <dd><p>Synchronously sends a request and waits for its response.</p>
 <p>The send and the receive are done under the same lock, so concurrent
 threads can’t take each other’s responses. The request id frame
@@ -325,16 +335,26 @@ makes sure that a late response to an earlier (timed out) request is
 discarded instead of being returned.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>msg</strong> (<em>dict</em>) – The request to send.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>msg</strong> (<em>dict</em>) – The request to send.</p></li>
+<li><p><strong>raise_on_timeout</strong> (<em>bool</em>) – Whether to raise an exception if the request times out.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The response from the server, an empty dict on timeout.</p>
+<dd class="field-even"><p><dl class="simple">
+<dt>The response from the server, an empty dict on timeout</dt><dd><p>(unless raise_on_timeout is True).</p>
+</dd>
+</dl>
+</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>(dict)</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="movai_core_shared.html#movai_core_shared.exceptions.MessageError" title="movai_core_shared.exceptions.MessageError"><strong>MessageError</strong></a> – If sending the request or receiving the response fails.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="movai_core_shared.html#movai_core_shared.exceptions.MessageError" title="movai_core_shared.exceptions.MessageError"><strong>MessageError</strong></a> – If sending the request or receiving the response fails.</p></li>
+<li><p><a class="reference internal" href="movai_core_shared.html#movai_core_shared.exceptions.MessageTimeoutError" title="movai_core_shared.exceptions.MessageTimeoutError"><strong>MessageTimeoutError</strong></a> – If the request times out and raise_on_timeout is True.</p></li>
+</ul>
 </dd>
 </dl>
 </dd></dl>

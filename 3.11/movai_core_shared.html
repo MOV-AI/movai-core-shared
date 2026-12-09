@@ -102,6 +102,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.LoginError"><code class="docutils literal notranslate"><span class="pre">LoginError</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.MessageError"><code class="docutils literal notranslate"><span class="pre">MessageError</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.MessageFormatError"><code class="docutils literal notranslate"><span class="pre">MessageFormatError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.MessageTimeoutError"><code class="docutils literal notranslate"><span class="pre">MessageTimeoutError</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.MetricError"><code class="docutils literal notranslate"><span class="pre">MetricError</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.MovaiException"><code class="docutils literal notranslate"><span class="pre">MovaiException</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#movai_core_shared.exceptions.NotSupported"><code class="docutils literal notranslate"><span class="pre">NotSupported</span></code></a></li>
@@ -514,6 +515,7 @@
 <li class="toctree-l3"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData"><code class="docutils literal notranslate"><span class="pre">LogQueryData</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData.count"><code class="docutils literal notranslate"><span class="pre">LogQueryData.count</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData.data"><code class="docutils literal notranslate"><span class="pre">LogQueryData.data</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData.default_count"><code class="docutils literal notranslate"><span class="pre">LogQueryData.default_count()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData.limit"><code class="docutils literal notranslate"><span class="pre">LogQueryData.limit</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData.model_config"><code class="docutils literal notranslate"><span class="pre">LogQueryData.model_config</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="movai_core_shared.messages.html#movai_core_shared.messages.metric_data.LogQueryData.model_fields"><code class="docutils literal notranslate"><span class="pre">LogQueryData.model_fields</span></code></a></li>
@@ -979,6 +981,13 @@ Proprietary and confidential</p>
 <em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">movai_core_shared.exceptions.</span></span><span class="sig-name descname"><span class="pre">MessageFormatError</span></span><a class="headerlink" href="#movai_core_shared.exceptions.MessageFormatError" title="Permalink to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#movai_core_shared.exceptions.MessageError" title="movai_core_shared.exceptions.MessageError"><code class="xref py py-class docutils literal notranslate"><span class="pre">MessageError</span></code></a></p>
 <p>There are missing keys in the message.</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="movai_core_shared.exceptions.MessageTimeoutError">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">movai_core_shared.exceptions.</span></span><span class="sig-name descname"><span class="pre">MessageTimeoutError</span></span><a class="headerlink" href="#movai_core_shared.exceptions.MessageTimeoutError" title="Permalink to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#movai_core_shared.exceptions.MessageError" title="movai_core_shared.exceptions.MessageError"><code class="xref py py-class docutils literal notranslate"><span class="pre">MessageError</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TimeoutError</span></code></p>
+<p>No response arrived from the server within the receive timeout.</p>
 </dd></dl>
 
 <dl class="py exception">
