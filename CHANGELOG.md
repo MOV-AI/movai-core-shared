@@ -1,6 +1,6 @@
 # Changelog
 
-## vTBD
+## v3.12.9
 - [BP-1960](https://movai.atlassian.net/browse/BP-1960): Send alert activation and deactivation dates with a timezone offset
   - Add helper functions to get time with a given timezone
 
